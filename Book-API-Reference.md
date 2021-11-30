@@ -23,7 +23,7 @@ Here you'll find the routes available for the book path with description, parame
 GET /api/book/all
 ```
 
-#### Results (**JSON**)
+#### Results (JSON)
 
 ```json
 {
@@ -52,13 +52,15 @@ GET /api/book/all
 GET /api/book/{id}
 ```
 
+#### Parameters
+
 | Parameter | Type | Required | Description |
 | :-------: | :--: | :------: | :---------: |
 | `id` | `number` | `true` | ID of book to fetch |
 
 #### Results (JSON)
 
-Using book id 1:
+> Using book id 1
 
 ```json
 {
@@ -77,3 +79,62 @@ Using book id 1:
   }
 }
 ```
+
+### Creates book
+
+```http
+POST /api/book
+```
+
+#### Results (JSON)
+
+> Request example
+
+```json
+{
+  "ISBN": "1234567890",
+  "titulo": "Livro Bacana",
+  "descricao": "Este livro é muito bacana!",
+  "url_img": "https://m.media-amazon.com/images/I/51qnfeR7uCL.jpg",
+  "preco": 24.42,
+  "paginas": 123,
+  "ano_publicacao": 2021,
+  "id_editora": 4,
+  "id_autor": 4
+}
+```
+
+> Response
+
+```json
+{
+  "error": false,
+  "msg": "Book was created successfully",
+  "createdBook": {
+    "id_livro": 11,
+    "ISBN": "1234567890",
+    "titulo": "Livro Bacana",
+    "descricao": "Este livro é muito bacana!",
+    "url_img": "https://m.media-amazon.com/images/I/51qnfeR7uCL.jpg",
+    "preco": 24.42,
+    "paginas": 123,
+    "ano_publicacao": 2021,
+    "id_editora": 4,
+    "id_autor": 4
+  }
+}
+```
+
+#### Attributes
+
+| Attribute | Type | Required | Description |
+| :-------: | :--: | :------: | :---------: |
+| `ISBN` | `string` | `true` | ISBN of the book, should have 10 or 13 characters |
+| `titulo` | `string` | `true` | Title of the book, should have a maximum of 50 characters |
+| `descricao` | `string` | `true` | Description of the book |
+| `url_img` | `string` | `true` | Image URL of the book, should be a valid URL |
+| `preco` | `number` | `true` | Price of the book, should be greater than 0 |
+| `paginas` | `number` | `true` | Pages of the book, should be greater than 0 |
+| `ano_publicacao` | `number` | `true` | Publication year of the book, shoud be a valid year in the format YYYY |
+| `id_editora` | `number` | `true` | Publishing Company ID of the book |
+| `id_autor` | `number` | `true` | Author ID of the book |
