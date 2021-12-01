@@ -176,7 +176,7 @@ PATCH /api/book/{id}
 ```json
 {
   "titulo": "Livro Bacana Atualizado",
-  "ano_publicacao": 2020,
+  "ano_publicacao": 2020
 }
 ```
 
